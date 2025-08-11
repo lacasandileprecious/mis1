@@ -1,0 +1,123 @@
+<% layout('layout') -%>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <i class="fas fa-calendar-day"></i>
+        <h3>$<%= dailySales.toFixed(2) %></h3>
+        <p>Today's Sales</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-calendar-week"></i>
+        <h3>$<%= weeklySales.toFixed(2) %></h3>
+        <p>Weekly Sales</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-calendar-alt"></i>
+        <h3>$<%= monthlySales.toFixed(2) %></h3>
+        <p>Monthly Sales</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-download"></i>
+        <h3>Export</h3>
+        <p>Generate Reports</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-chart-line"></i> Sales Trend (Last 30 Days)
+    </div>
+    <div class="card-body">
+        <canvas id="salesChart" width="400" height="200"></canvas>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-trophy"></i> Top Selling Products
+    </div>
+    <div class="card-body">
+        <% if (topProducts.length > 0) { %>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Units Sold</th>
+                    <th>Total Revenue</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% topProducts.forEach(product => { %>
+                <tr>
+                    <td><%= product.name %></td>
+                    <td><%= product.total_sold %></td>
+                    <td>$<%= product.total_revenue.toFixed(2) %></td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+        <% } else { %>
+        <p style="text-align: center; color: #666; padding: 20px;">No sales data available.</p>
+        <% } %>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-download"></i> Export Reports
+    </div>
+    <div class="card-body">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+                <h4 style="margin-bottom: 15px; color: #333;">
+                    <i class="fas fa-cash-register"></i> Sales Reports
+                </h4>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="/export/sales-report?format=pdf" class="btn btn-primary" style="font-size: 12px;">
+                        <i class="fas fa-file-pdf"></i> PDF
+                    </a>
+                    <a href="/export/sales-report?format=excel" class="btn btn-primary" style="font-size: 12px;">
+                        <i class="fas fa-file-excel"></i> Excel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Sales Chart
+const salesData = <%- salesChartData %>;
+const ctx = document.getElementById('salesChart').getContext('2d');
+
+const labels = salesData.map(item => item.date);
+const data = salesData.map(item => item.total);
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Daily Sales ($)',
+            data: data,
+            borderColor: '#667eea',
+            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+            borderWidth: 2,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return '$' + value.toFixed(2);
+                    }
+                }
+            }
+        }
+    }
+});
+</script>

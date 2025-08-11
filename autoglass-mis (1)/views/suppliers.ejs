@@ -1,0 +1,48 @@
+<% layout('layout') -%>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div>
+        <a href="/suppliers/add" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Supplier
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-truck"></i> Supplier List
+    </div>
+    <div class="card-body">
+        <% if (suppliers.length > 0) { %>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Contact Person</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% suppliers.forEach(supplier => { %>
+                <tr>
+                    <td><%= supplier.name %></td>
+                    <td><%= supplier.contact_person || 'N/A' %></td>
+                    <td><%= supplier.phone || 'N/A' %></td>
+                    <td><%= supplier.email || 'N/A' %></td>
+                    <td><%= supplier.address || 'N/A' %></td>
+                    <td>
+                        <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;">Edit</button>
+                        <button class="btn btn-danger" style="padding: 4px 8px; font-size: 12px;">Delete</button>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+        <% } else { %>
+        <p style="text-align: center; color: #666; padding: 20px;">No suppliers found.</p>
+        <% } %>
+    </div>
+</div>

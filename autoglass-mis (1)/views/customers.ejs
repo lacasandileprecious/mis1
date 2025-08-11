@@ -1,0 +1,48 @@
+<% layout('layout') -%>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div>
+        <a href="/customers/add" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Customer
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-users"></i> Customer List
+    </div>
+    <div class="card-body">
+        <% if (customers.length > 0) { %>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Registered</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% customers.forEach(customer => { %>
+                <tr>
+                    <td><%= customer.name %></td>
+                    <td><%= customer.phone || 'N/A' %></td>
+                    <td><%= customer.email || 'N/A' %></td>
+                    <td><%= customer.address || 'N/A' %></td>
+                    <td><%= moment(customer.created_at).format('YYYY-MM-DD') %></td>
+                    <td>
+                        <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;">Edit</button>
+                        <button class="btn btn-danger" style="padding: 4px 8px; font-size: 12px;">Delete</button>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+        <% } else { %>
+        <p style="text-align: center; color: #666; padding: 20px;">No customers found.</p>
+        <% } %>
+    </div>
+</div>

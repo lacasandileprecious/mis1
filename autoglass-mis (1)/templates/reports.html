@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block page_title %}Reports & Analytics{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <i class="fas fa-calendar-day"></i>
+        <h3>${{ "%.2f"|format(daily_sales) }}</h3>
+        <p>Today's Sales</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-calendar-week"></i>
+        <h3>${{ "%.2f"|format(weekly_sales) }}</h3>
+        <p>Weekly Sales</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-calendar-alt"></i>
+        <h3>${{ "%.2f"|format(monthly_sales) }}</h3>
+        <p>Monthly Sales</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-chart-line"></i>
+        <h3>Analytics</h3>
+        <p>Visual Reports</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-chart-line"></i> Sales Trend (Last 30 Days)
+    </div>
+    <div class="card-body" style="text-align: center;">
+        <img src="data:image/png;base64,{{ sales_chart }}" alt="Sales Chart" style="max-width: 100%; height: auto;">
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-trophy"></i> Top Selling Products
+    </div>
+    <div class="card-body">
+        {% if top_products %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Units Sold</th>
+                    <th>Total Revenue</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in top_products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.total_sold }}</td>
+                    <td>${{ "%.2f"|format(product.total_revenue) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="text-align: center; color: #666; padding: 20px;">No sales data available.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

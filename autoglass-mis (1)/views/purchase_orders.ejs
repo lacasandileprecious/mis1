@@ -1,0 +1,60 @@
+<% layout('layout') -%>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div>
+        <a href="/purchase-orders/new" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Purchase Order
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-file-invoice"></i> Purchase Orders
+    </div>
+    <div class="card-body">
+        <% if (orders.length > 0) { %>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>PO Number</th>
+                    <th>Supplier</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Expected Delivery</th>
+                    <th>Created By</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% orders.forEach(order => { %>
+                <tr>
+                    <td><strong><%= order.po_number %></strong></td>
+                    <td><%= order.supplier_name %></td>
+                    <td>$<%= order.total_amount.toFixed(2) %></td>
+                    <td>
+                        <span class="badge badge-<%= order.status === 'delivered' ? 'success' : 'warning' %>">
+                            <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                        </span>
+                    </td>
+                    <td><%= order.expected_delivery ? moment(order.expected_delivery).format('YYYY-MM-DD') : 'TBD' %></td>
+                    <td><%= order.username %></td>
+                    <td><%= moment(order.created_at).format('YYYY-MM-DD') %></td>
+                    <td>
+                        <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;">
+                            <i class="fas fa-download"></i> PDF
+                        </button>
+                        <button class="btn btn-success" style="padding: 4px 8px; font-size: 12px;">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+        <% } else { %>
+        <p style="text-align: center; color: #666; padding: 20px;">No purchase orders found.</p>
+        <% } %>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+<% layout('layout') -%>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div>
+        <a href="/inventory/add" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Product
+        </a>
+    </div>
+    <div style="display: flex; gap: 10px;">
+        <form method="GET" style="display: flex; gap: 10px;">
+            <input type="text" name="search" placeholder="Search products..." class="form-control" style="width: 200px;" value="<%= search %>">
+            <select name="category" class="form-control" style="width: 150px;">
+                <option value="">All Categories</option>
+                <option value="glass" <%= category === 'glass' ? 'selected' : '' %>>Glass</option>
+                <option value="aluminum" <%= category === 'aluminum' ? 'selected' : '' %>>Aluminum</option>
+                <option value="accessories" <%= category === 'accessories' ? 'selected' : '' %>>Accessories</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-boxes"></i> Product Inventory
+    </div>
+    <div class="card-body">
+        <% if (products.length > 0) { %>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Supplier</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% products.forEach(product => { %>
+                <tr>
+                    <td><%= product.name %></td>
+                    <td>
+                        <span class="badge badge-success"><%= product.category.charAt(0).toUpperCase() + product.category.slice(1) %></span>
+                    </td>
+                    <td>$<%= product.price.toFixed(2) %></td>
+                    <td><%= product.stock_quantity %></td>
+                    <td>
+                        <% if (product.stock_quantity <= product.min_stock_level) { %>
+                            <span class="badge badge-warning">Low Stock</span>
+                        <% } else { %>
+                            <span class="badge badge-success">In Stock</span>
+                        <% } %>
+                    </td>
+                    <td><%= product.supplier_name || 'N/A' %></td>
+                    <td>
+                        <button class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;">Edit</button>
+                        <button class="btn btn-danger" style="padding: 4px 8px; font-size: 12px;">Delete</button>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+        <% } else { %>
+        <p style="text-align: center; color: #666; padding: 20px;">No products found.</p>
+        <% } %>
+    </div>
+</div>
